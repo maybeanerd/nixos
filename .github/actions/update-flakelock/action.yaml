@@ -8,10 +8,21 @@ inputs:
     description: "Space-separated list of flake inputs to update. Empty updates all inputs."
     required: false
     default: ""
+  pre-update:
+    description: "Optional shell command run before updating, e.g. to bump hand-pinned packages. Its changes land in the same PR."
+    required: false
+    default: ""
 runs:
   using: composite
   steps:
     - uses: DeterminateSystems/nix-installer-action@v23
+
+    - name: Pre-update
+      if: inputs.pre-update != ''
+      shell: bash
+      run: ${{ inputs.pre-update }}
+      env:
+        GH_TOKEN: ${{ github.token }}
 
     - uses: DeterminateSystems/update-flake-lock@main
       id: update
