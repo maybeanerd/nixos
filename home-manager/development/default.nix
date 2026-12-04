@@ -207,6 +207,7 @@ in
         ssh = "kitten ssh";
 
         fu = "nix flake update";
+        fuu = "nix run .#update"; # bumps hand-pinned packages (update.sh scripts)
         fl = "nix flake lock";
         develop = "nix develop";
 
