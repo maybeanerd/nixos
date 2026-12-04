@@ -8,19 +8,25 @@ inputs:
     description: "Space-separated list of flake inputs to update. Empty updates all inputs."
     required: false
     default: ""
-  pre-update:
-    description: "Optional shell command run before updating, e.g. to bump hand-pinned packages. Its changes land in the same PR."
+  run-update-scripts:
+    description: "Run every update.sh in the repo before updating (bumps hand-pinned packages). Their changes land in the same PR."
     required: false
-    default: ""
+    default: "false"
 runs:
   using: composite
   steps:
     - uses: DeterminateSystems/nix-installer-action@v23
 
-    - name: Pre-update
-      if: inputs.pre-update != ''
+    - name: Run update.sh scripts
+      if: inputs.run-update-scripts == 'true'
       shell: bash
-      run: ${{ inputs.pre-update }}
+      run: |
+        find . -name update.sh -not -path './.git/*' -print0 | sort -z |
+          while IFS= read -r -d '' script; do
+            echo "::group::$script"
+            "$script"
+            echo "::endgroup::"
+          done
       env:
         GH_TOKEN: ${{ github.token }}
 

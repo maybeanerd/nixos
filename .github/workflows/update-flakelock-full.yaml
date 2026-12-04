@@ -16,4 +16,4 @@ jobs:
       - uses: ./.github/actions/update-flakelock
         with:
           variant: full
-          pre-update: home-manager/development/agents/harness/plannotator/update.sh
+          run-update-scripts: true
