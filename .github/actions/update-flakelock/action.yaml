@@ -8,10 +8,21 @@ inputs:
     description: "Space-separated list of flake inputs to update. Empty updates all inputs."
     required: false
     default: ""
+  run-update-scripts:
+    description: "Run `nix run .#update` before updating (bumps hand-pinned packages). Their changes land in the same PR."
+    required: false
+    default: "false"
 runs:
   using: composite
   steps:
     - uses: DeterminateSystems/nix-installer-action@v23
+
+    - name: Bump hand-pinned packages
+      if: inputs.run-update-scripts == 'true'
+      shell: bash
+      run: nix run .#update
+      env:
+        GH_TOKEN: ${{ github.token }}
 
     - uses: DeterminateSystems/update-flake-lock@main
       id: update

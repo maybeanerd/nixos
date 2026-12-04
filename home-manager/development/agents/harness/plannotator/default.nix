@@ -5,8 +5,8 @@
   ...
 }:
 let
-  # Bump together with both hashes below; binary and plugin must match.
-  version = "0.29.4";
+  # Bumped by update.sh (weekly via the flake.lock workflow); binary and plugin must match.
+  version = "0.29.18";
 
   # Not in nixpkgs; prebuilt Bun binary from GitHub releases.
   plannotator = pkgs.stdenvNoCC.mkDerivation {
@@ -14,7 +14,7 @@ let
     inherit version;
     src = pkgs.fetchurl {
       url = "https://github.com/backnotprop/plannotator/releases/download/v${version}/plannotator-darwin-arm64";
-      hash = "sha256-vELQqGl4k+tqujUNZgawoAPdPAf52BGbWd6XvFZ5jcg=";
+      hash = "sha256-SUbFRYtw0/PtBqs+XrKXGcF1QrJ+Mu21bZuGvDNGTgY=";
     };
     dontUnpack = true;
     dontStrip = true; # stripping breaks Bun-compiled binaries
@@ -29,7 +29,7 @@ let
     owner = "backnotprop";
     repo = "plannotator";
     rev = "v${version}";
-    hash = "sha256-pgyd3GwXY3HD3PQhjH/bFLznW75ZAlLwHWWc/PV5wlQ=";
+    hash = "sha256-xO8gHuBnMALvZCxJ3PXWunu3EzCr8lhTa3TegRRaEOY=";
   };
 
   # Claude Code plugin: apps/hook ships hooks only. The skills (/plannotator-review etc.)

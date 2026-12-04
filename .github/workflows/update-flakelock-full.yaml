@@ -16,3 +16,4 @@ jobs:
       - uses: ./.github/actions/update-flakelock
         with:
           variant: full
+          run-update-scripts: true

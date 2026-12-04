@@ -252,6 +252,32 @@
             };
           };
 
+      # `nix run .#update`: bumps hand-pinned packages by running every update.sh under home-manager/.
+      apps = nixpkgs.lib.genAttrs [ "aarch64-darwin" "x86_64-linux" ] (sys: {
+        update = {
+          type = "app";
+          program = nixpkgs.lib.getExe (
+            nixpkgs.legacyPackages.${sys}.writeShellApplication {
+              name = "update";
+              runtimeInputs = with nixpkgs.legacyPackages.${sys}; [
+                git
+                gh
+                gnused
+                gnugrep
+              ];
+              text = ''
+                cd "$(git rev-parse --show-toplevel)"
+                find home-manager -name update.sh -print0 | sort -z |
+                  while IFS= read -r -d "" script; do
+                    echo "==> $script"
+                    "$script"
+                  done
+              '';
+            }
+          );
+        };
+      });
+
       formatter = nixpkgs.lib.genAttrs [ "aarch64-darwin" "x86_64-linux" ] (
         sys:
         nixpkgs.legacyPackages.${sys}.nixfmt-tree.override {
