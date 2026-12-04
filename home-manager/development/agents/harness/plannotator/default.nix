@@ -5,7 +5,7 @@
   ...
 }:
 let
-  # Bumped by update-plannotator.sh (weekly via the flake.lock workflow); binary and plugin must match.
+  # Bumped by update.sh (weekly via the flake.lock workflow); binary and plugin must match.
   version = "0.29.18";
 
   # Not in nixpkgs; prebuilt Bun binary from GitHub releases.

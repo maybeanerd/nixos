@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Bumps plannotator.nix (version + both hashes) to the latest GitHub release.
+# Bumps default.nix (version + both hashes) to the latest GitHub release.
 set -euo pipefail
 
-file="$(dirname "$0")/plannotator.nix"
+file="$(dirname "$0")/default.nix"
 repo=backnotprop/plannotator
 
 version=$(gh release view -R "$repo" --json tagName -q .tagName)
