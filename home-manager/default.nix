@@ -3,6 +3,7 @@
   isWorkDevice,
   gitConfig,
   ponytail,
+  colibri-social,
   pkgs,
   ...
 }:
@@ -27,6 +28,7 @@ in
       pkgs
       gitConfig
       ponytail
+      colibri-social
       ;
   };
 

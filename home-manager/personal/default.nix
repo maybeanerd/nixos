@@ -4,13 +4,18 @@
   lib,
   osConfig,
   isWorkDevice,
+  colibri-social,
   ...
 }:
 
 let
+  # Upstream pins its own nixpkgs, so this hits their cachix cache.
+  colibriSocial = colibri-social.packages.${pkgs.stdenv.hostPlatform.system}.default;
+
   commonPersonal = with pkgs; [
     audacity
     ffmpeg # necessary for audacity video file support
+    colibriSocial
   ];
 
   nixosPersonal =

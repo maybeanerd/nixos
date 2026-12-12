@@ -40,6 +40,8 @@
     ponytail.flake = false;
 
     nur.url = "github:nix-community/NUR";
+
+    colibri-social.url = "github:colibri-social/colibri.social";
   };
 
   outputs =
@@ -53,6 +55,7 @@
       sops-nix,
       ponytail,
       nur,
+      colibri-social,
       nix-homebrew,
       homebrew-core,
       homebrew-cask,
@@ -168,6 +171,7 @@
                 homebrew-core
                 homebrew-cask
                 homebrew-luckypipewrench-tap
+                colibri-social
                 ;
             };
             modules = [
@@ -201,6 +205,7 @@
                 gitConfig
                 hostname
                 ponytail
+                colibri-social
                 ;
             };
             modules = [
