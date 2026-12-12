@@ -1,5 +1,27 @@
 {
   "nodes": {
+    "arctis-sound-manager": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "dir": "nix",
+        "lastModified": 1797093026,
+        "narHash": "sha256-3f1eYXoE/NGl5CmD0SuDVOYX1MxRUt1zlMeoTiHGk58=",
+        "owner": "loteran",
+        "repo": "Arctis-Sound-Manager",
+        "rev": "d5fadc93eea5fb160e67bdbfb723df62d972824f",
+        "type": "github"
+      },
+      "original": {
+        "dir": "nix",
+        "owner": "loteran",
+        "repo": "Arctis-Sound-Manager",
+        "type": "github"
+      }
+    },
     "brew-src": {
       "flake": false,
       "locked": {
@@ -279,6 +301,7 @@
     },
     "root": {
       "inputs": {
+        "arctis-sound-manager": "arctis-sound-manager",
         "colibri-social": "colibri-social",
         "home-manager": "home-manager",
         "home-manager-darwin": "home-manager-darwin",

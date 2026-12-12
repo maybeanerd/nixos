@@ -42,6 +42,11 @@
     nur.url = "github:nix-community/NUR";
 
     colibri-social.url = "github:colibri-social/colibri.social";
+
+    arctis-sound-manager = {
+      url = "github:loteran/Arctis-Sound-Manager?dir=nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -56,6 +61,7 @@
       ponytail,
       nur,
       colibri-social,
+      arctis-sound-manager,
       nix-homebrew,
       homebrew-core,
       homebrew-cask,
@@ -213,6 +219,7 @@
               userConfig
               ./home-manager
               home-manager.nixosModules.home-manager
+              arctis-sound-manager.nixosModules.default
               sops-nix.nixosModules.sops
               ./sops
               ./nix-cache

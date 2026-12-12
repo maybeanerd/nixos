@@ -36,24 +36,14 @@
   };
 
   # Audio configuration
-  # Use pulseaudio for stability
-  services.pulseaudio = {
-    enable = true;
-    support32Bit = true;
-    package = pkgs.pulseaudioFull;
-  };
-
-  # Enable PipeWire for screen sharing only
   services.pipewire = {
     enable = true;
-    wireplumber.enable = true;
-
-    # Disable all audio emulation to prevent PulseAudio conflicts
-    alsa.enable = false;
-    pulse.enable = false;
-    jack.enable = false;
+    alsa.enable = true;
+    pulse.enable = true;
   };
   security.rtkit.enable = true;
+
+  services.arctis-sound-manager.enable = true;
 
   # Networking
   networking.networkmanager.enable = true;
