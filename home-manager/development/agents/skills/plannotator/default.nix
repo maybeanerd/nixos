@@ -7,16 +7,16 @@
 let
   # Bumped by update.sh (weekly via the flake.lock workflow); binaries and plugin must match.
   # update.sh reads the hashes in file order: darwin, linux, source. Keep that order.
-  version = "0.29.26";
+  version = "0.29.32";
 
   assets = {
     aarch64-darwin = {
       file = "plannotator-darwin-arm64";
-      hash = "sha256-4SBQPRrT+stqNO5hKFiJJ7HcSKSe8C5Iz2eOna1wyxw=";
+      hash = "sha256-G8ts0xfcBCCAawHBb5SnsOeIXEVrT3nm0WZU08C+5Xg=";
     };
     x86_64-linux = {
       file = "plannotator-linux-x64";
-      hash = "sha256-psSuCzskc4uszrSsv3yf9fftgtB9qZO9SxEFMYJ0LyQ=";
+      hash = "sha256-BrD7nBSkyFIGiXups0X8MFpXEOa+8tW4scq4XdRSqd4=";
     };
   };
 
@@ -51,7 +51,7 @@ let
     owner = "backnotprop";
     repo = "plannotator";
     rev = "v${version}";
-    hash = "sha256-DmimgLTApkNvdA1LcDV0enpkBal5BJmNTf3/yvYgybo=";
+    hash = "sha256-KlSaBHKvJOAtf2bu2AeFCbwNFHucpCn0oiui9hE+IAE=";
   };
 
   # Claude Code plugin: apps/hook ships hooks only. The skills (/plannotator-review etc.)
