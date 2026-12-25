@@ -1,5 +1,6 @@
 # Declarative config for the public-read "nix" attic cache at attic.cluster.diluz.io.
-# Substituter/public-key aren't secret and apply to every machine
+# Substituter/public-key aren't secret and apply to every machine;
+# the upstream caches (Colibri Social, Albedo, Tangled) are public-read too.
 # the cache is public-read, so pulling needs no token.
 #
 # Pushing is still authenticated and personal-machines/cicd-only. It uses Nix's post-build-hook, which
@@ -21,10 +22,14 @@
         substituters = [
           "https://attic.cluster.diluz.io/nix"
           "https://colibri-social.cachix.org"
+          "https://albedo.cachix.org"
+          "https://tg.cachix.org"
         ];
         trusted-public-keys = [
           "nix:cBtilShOB836/+8B2n16OYO6RWg42SVWiUloOgvpLx8="
           "colibri-social.cachix.org-1:KYhrIJSEvn9u5QnWIRADiWKAY8pFv9rDBC0qTgMdLcU="
+          "albedo.cachix.org-1:IS9j0mxv++EvWfedcgFRTQFBUBL+H/ahWy0LzK67qJ0="
+          "tg.cachix.org-1:e2ux5xNOJcVN2s4iA0+Q1Ptc50scVTx63EDRr8S6B+Q="
         ];
       };
     }
