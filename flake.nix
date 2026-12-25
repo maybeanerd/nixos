@@ -43,6 +43,8 @@
 
     colibri-social.url = "github:colibri-social/colibri.social";
 
+    albedo.url = "git+https://tangled.org/okami.mom/albedo";
+
     arctis-sound-manager = {
       url = "github:loteran/Arctis-Sound-Manager?dir=nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -61,6 +63,7 @@
       ponytail,
       nur,
       colibri-social,
+      albedo,
       arctis-sound-manager,
       nix-homebrew,
       homebrew-core,
@@ -178,6 +181,7 @@
                 homebrew-cask
                 homebrew-luckypipewrench-tap
                 colibri-social
+                albedo
                 ;
             };
             modules = [
@@ -212,6 +216,7 @@
                 hostname
                 ponytail
                 colibri-social
+                albedo
                 ;
             };
             modules = [

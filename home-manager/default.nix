@@ -4,6 +4,7 @@
   gitConfig,
   ponytail,
   colibri-social,
+  albedo,
   pkgs,
   ...
 }:
@@ -29,6 +30,7 @@ in
       gitConfig
       ponytail
       colibri-social
+      albedo
       ;
   };
 
