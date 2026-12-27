@@ -1,4 +1,4 @@
-# Upload screenshots to Immich hourly. User-level so sops secrets are available after login.
+# Upload screenshots to Immich every 15 minutes. User-level so sops secrets are available after login.
 {
   config,
   osConfig,
@@ -23,14 +23,13 @@ in
     Service = {
       Type = "oneshot";
       ExecStart = "${uploadScript}";
-      PATH = "${pkgs.lib.makeBinPath [ pkgs.immich-cli ]}";
     };
     Install.WantedBy = [ "default.target" ];
   };
 
   systemd.user.timers.immich-screenshot-upload = {
-    Unit.Description = "Run Immich screenshot upload hourly";
-    Timer.OnCalendar = "hourly";
+    Unit.Description = "Run Immich screenshot upload every 15 minutes";
+    Timer.OnCalendar = "*:0/15";
     Timer.Persistent = true;
     Install.WantedBy = [ "timers.target" ];
   };
